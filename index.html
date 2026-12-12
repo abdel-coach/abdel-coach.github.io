@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdel · Coaching de fuerza y resistencia</title>
+<meta name="description" content="Entrenamiento personal con Abdel: fuerza y resistencia para construir un cuerpo atlético, fuerte y capaz. Haz el test inicial y pide información.">
+<meta property="og:title" content="Abdel · Coaching de fuerza y resistencia">
+<meta property="og:description" content="Fuerza + resistencia. Haz el test inicial y empieza tu cambio.">
+<meta property="og:image" content="fotos/hero.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23111820'/><text x='32' y='45' font-size='38' font-family='Arial' font-weight='900' text-anchor='middle' fill='%23d2ef7a'>A</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111820;--card:#1a2430;--ink:#f4f4ef;--mut:#9ba7b5;--lime:#d2ef7a;--red:#ff6b4a;--line:#293645;--lbg:#e8ede2;--dark:#18202e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:900}
+h1{font-size:clamp(42px,9vw,72px)}h2{font-size:clamp(32px,6vw,48px);margin-bottom:14px}h3{font-size:22px}
+p{margin:0 0 12px}
+.w{max-width:1100px;margin:auto;padding:0 20px}
+section{padding:64px 0}
+.eye{color:var(--lime);font-weight:700;font-size:14px;margin-bottom:12px}
+.eye.r{color:var(--red)}
+.l{color:var(--lime)}.m{color:var(--mut)}
+nav{position:sticky;top:0;z-index:9;background:rgba(17,24,32,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;justify-content:space-between;align-items:center;height:62px;gap:12px}
+.logo{font-weight:900;font-size:24px;text-decoration:none;color:var(--ink)}.logo i{color:var(--lime);font-style:normal}
+nav .links{display:flex;gap:20px;align-items:center}
+nav .links a:not(.b){color:var(--mut);text-decoration:none;font-size:15px;font-weight:600}
+nav .links a:not(.b):hover{color:var(--ink)}
+@media(max-width:760px){nav .links a:not(.b){display:none}}
+.b{display:inline-block;border:0;border-radius:99px;background:var(--lime);color:#111820;font:800 16px Archivo,system-ui,sans-serif;padding:15px 26px;cursor:pointer;text-decoration:none;text-align:center;min-height:48px}
+.b:hover{filter:brightness(1.06)}.b:focus-visible,.opt:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+nav .b{padding:10px 18px;font-size:14px;min-height:44px;display:flex;align-items:center}
+.full{width:100%;display:block}
+.ghost{background:none;color:var(--lime);border:1px solid var(--line)}
+.wa{background:#25d366;color:#0b2015}
+
+.hero{padding:48px 0 64px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero .lead{font-size:19px;color:var(--mut);margin:20px 0 26px;max-width:34em}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--mut)}
+@media(max-width:820px){.hero .w{grid-template-columns:minmax(0,1fr)}.hero figure{order:-1}}
+
+figure{margin:0;position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,#223042,#1a2430)}
+figure img{width:100%;height:100%;object-fit:cover;display:block}
+figure.vacio img{display:none}
+figure.vacio::after{content:attr(data-falta);position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px;text-align:center;padding:20px}
+.ph{height:clamp(420px,62vw,640px)}.ph img{object-position:50% 45%}
+.tag{position:absolute;top:12px;left:12px;background:#fff;color:#111820;font-weight:800;font-size:13px;padding:5px 12px;border-radius:99px;z-index:2}
+.tag.o{background:var(--lime)}
+
+.light{background:var(--lbg);color:var(--dark)}.light .m{color:#556071}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+@media(max-width:820px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border-radius:18px;padding:24px}
+.card b.n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--dark);color:var(--lime);font-size:16px;margin-bottom:14px}
+.card h3{margin-bottom:8px}.card p{color:#4a5566;margin:0}
+
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}
+.duo figure{height:clamp(300px,50vw,620px)}.duo img{object-position:50% 30%}
+
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:26px}
+@media(max-width:900px){.week{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.day{background:var(--card);border-radius:14px;padding:16px}
+.day.h{background:var(--lime);color:#111820}
+.day b{font-size:13px;color:var(--mut)}.day.h b{color:#3b4a1a}
+.day div{font-weight:700;margin-top:4px;line-height:1.3}
+
+.gal{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:26px}
+.gal figure{height:clamp(280px,46vw,560px)}
+.gal img{object-position:50% 12%}
+
+.two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.test{background:var(--card);border-radius:22px;padding:24px}
+.bar{display:flex;gap:6px;margin-bottom:18px}.bar i{flex:1;height:5px;border-radius:9px;background:var(--line)}.bar i.on{background:var(--lime)}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:15px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Archivo,system-ui,sans-serif;cursor:pointer;min-height:48px}
+.opt:hover{border-color:var(--lime)}
+.back{background:none;border:0;color:var(--mut);font:600 14px Archivo,system-ui;cursor:pointer;padding:10px 0;margin-top:4px}
+
+form label{display:block;font-weight:700;margin-top:14px;font-size:15px}
+input,select,textarea{width:100%;font:16px Archivo,system-ui,sans-serif;padding:13px;border-radius:12px;border:1px solid #cdd5c6;background:#f6f8f3;color:var(--dark);margin-top:6px}
+.chk{display:flex!important;gap:10px;font-weight:400!important;font-size:14px!important;align-items:flex-start}.chk input{width:22px;height:22px;margin:0;flex:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{color:#c0392b;font-size:14px;min-height:1em;margin-top:10px}
+.ok{background:var(--dark);color:var(--ink);border-radius:18px;padding:24px}
+.ok h3{color:var(--lime);margin-bottom:8px}.ok p{color:var(--ink)}
+.testres{background:#f6f8f3;border:1px dashed #cdd5c6;border-radius:12px;padding:10px 14px;font-size:14px;margin-top:14px;color:#4a5566}
+
+.cta{background:var(--red);color:#111820;border-radius:24px;padding:34px 28px;margin-top:40px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta h2{font-size:clamp(26px,4vw,36px);margin:0 0 6px}.cta p{margin:0}
+.cta .b{background:#111820;color:#fff}
+footer{padding:34px 0 50px;font-size:13px;color:var(--mut)}
+footer a{color:var(--mut)}
+</style></head><body>
+
+<nav><div class="w"><a class="logo" href="#">ABDEL<i>.</i></a>
+<div class="links"><a href="#metodo">Método</a><a href="#cambio">Mi cambio</a><a href="#semana">Semana tipo</a><a href="#contacto">Contacto</a><a class="b" href="#test">Empieza tu cambio</a></div></div></nav>
+
+<header class="hero"><div class="w">
+<div>
+<div class="eye">Coaching de fuerza y resistencia</div>
+<h1>Fuerza + resistencia. <span class="l">Un cuerpo completo.</span></h1>
+<p class="lead">Combino fuerza y resistencia para construir un cuerpo atlético, fuerte y capaz. No se trata solo de levantar más o correr más, sino de estar preparado para todo.</p>
+<div class="acts"><a class="b" href="#test">Hacer el test inicial</a><a class="b wa" href="https://wa.me/34671773743?text=Hola%20Abdel%2C%20quiero%20informaci%C3%B3n%20sobre%20tu%20coaching" target="_blank" rel="noopener">Escríbeme por WhatsApp</a></div>
+<div class="chips"><span>Ganar músculo</span><span>Perder grasa</span><span>Correr mejor</span><span>Fuerza y running</span><span>Volver a entrenar</span></div>
+</div>
+<figure class="ph" data-falta="fotos/hero.jpg"><img src="fotos/hero.jpg" alt="Abdel en la pista de atletismo"></figure>
+</div></header>
+
+<section class="light" id="metodo"><div class="w">
+<div class="eye r">Cómo trabajamos</div>
+<h2>Un plan hecho para ti, no una plantilla.</h2>
+<p class="m" style="max-width:40em">Empezamos por saber dónde estás, qué quieres y cuánto tiempo tienes. A partir de ahí construimos el plan y lo ajustamos contigo.</p>
+<div class="grid3">
+<div class="card"><b class="n">1</b><h3>Fuerza</h3><p>Trabajo de fuerza progresivo para ganar músculo, proteger tus articulaciones y rendir más en todo lo que hagas.</p></div>
+<div class="card"><b class="n">2</b><h3>Resistencia</h3><p>Carrera y trabajo cardiovascular bien dosificados para que mejores tu fondo sin perder lo que ganas en el gimnasio.</p></div>
+<div class="card"><b class="n">3</b><h3>Seguimiento</h3><p>Revisamos tu progreso y ajustamos el plan a tu ritmo, tu horario y cómo responde tu cuerpo.</p></div>
+</div></div></section>
+
+<section id="cambio"><div class="w">
+<div class="eye">Mi propio cambio</div>
+<h2>Antes y ahora.</h2>
+<p class="m" style="max-width:40em">Este soy yo. Lo que ves a la derecha es el resultado de entrenar fuerza y resistencia con constancia: el mismo método que aplico con quienes entrenan conmigo.</p>
+<div class="duo">
+<figure data-falta="fotos/antes.jpg"><span class="tag">Antes</span><img src="fotos/antes.jpg" alt="Abdel antes de empezar a entrenar"></figure>
+<figure data-falta="fotos/pista.jpg"><span class="tag o">Ahora</span><img src="fotos/pista.jpg" alt="Abdel ahora, en la pista de atletismo"></figure>
+</div></div></section>
+
+<section id="entreno" style="padding-top:0"><div class="w">
+<div class="eye">Lo que enseño, lo entreno</div>
+<h2>Fuerte en el gimnasio. Rápido en la pista.</h2>
+<p class="m" style="max-width:40em">Mi día a día: fuerza para construir músculo y carrera para tener fondo.</p>
+<div class="duo">
+<figure data-falta="fotos/espalda.jpg"><span class="tag">Fuerza</span><img src="fotos/espalda.jpg" alt="Abdel mostrando la espalda en el gimnasio"></figure>
+<figure data-falta="fotos/foto1.jpg"><span class="tag o">Resistencia</span><img src="fotos/foto1.jpg" alt="Abdel descansando en la pista tras entrenar"></figure>
+</div></div></section>
+
+<section id="semana" style="padding-top:0"><div class="w">
+<div class="eye">Ejemplo orientativo</div>
+<h2>Así puede ser una semana.</h2>
+<p class="m" style="max-width:40em">Cada plan se adapta a tus días disponibles. Esta es una semana tipo combinando fuerza y carrera.</p>
+<div class="week">
+<div class="day"><b>Lunes</b><div>Fuerza · tren inferior</div></div>
+<div class="day h"><b>Martes</b><div>Carrera suave</div></div>
+<div class="day"><b>Miércoles</b><div>Fuerza · tren superior</div></div>
+<div class="day h"><b>Jueves</b><div>Series / ritmo</div></div>
+<div class="day"><b>Viernes</b><div>Fuerza · cuerpo completo</div></div>
+<div class="day h"><b>Sábado</b><div>Tirada larga</div></div>
+<div class="day"><b>Domingo</b><div>Descanso</div></div>
+</div>
+<div class="gal">
+<figure data-falta="fotos/foto2.jpg"><img src="fotos/foto2.jpg" alt="Abdel en la pista, en blanco y negro"></figure>
+</div>
+</div></section>
+
+<section class="light" id="test"><div class="w two">
+<div>
+<div class="eye r">Test inicial · 1 minuto</div>
+<h2>¿Por dónde empiezas tú?</h2>
+<p class="m">Tres preguntas rápidas para saber tu punto de partida. Tus respuestas me llegan junto con tu solicitud, así te puedo orientar mejor desde el primer mensaje.</p>
+</div>
+<div class="test" id="tbox" aria-live="polite"></div>
+</div></section>
+
+<section class="light" id="contacto" style="padding-top:0"><div class="w two">
+<div>
+<div class="eye r">Da el primer paso</div>
+<h2>Empieza tu cambio.</h2>
+<p class="m">Déjame tus datos y te escribo personalmente para contarte cómo trabajo y ver qué necesitas. Sin compromiso.</p>
+<p class="m">¿Prefieres hablar ya? Escríbeme al WhatsApp <b>+34 671 77 37 43</b>.</p>
+</div>
+<div class="card" id="fcard">
+<form id="form" novalidate>
+<h3>Quiero información</h3>
+<label>Tu nombre<input id="n" name="nombre" placeholder="¿Cómo te llamas?" autocomplete="name" required></label>
+<label>Tu teléfono / WhatsApp<input id="t" name="telefono" type="tel" placeholder="+34 600 000 000" autocomplete="tel" required></label>
+<label>Tu email (opcional)<input id="e" name="email" type="email" placeholder="tucorreo@ejemplo.com" autocomplete="email"></label>
+<label>¿Qué quieres conseguir?<select id="o" name="objetivo" required><option value="">Selecciona tu objetivo</option><option>Ganar músculo</option><option>Perder grasa</option><option>Mejorar mi running</option><option>Combinar fuerza y running</option><option>Volver a entrenar</option></select></label>
+<label>Cuéntame un poco más (opcional)<textarea id="x" name="mensaje" rows="3" placeholder="Tu experiencia, lesiones, disponibilidad…"></textarea></label>
+<label class="hp" aria-hidden="true">No rellenar<input name="web" tabindex="-1" autocomplete="off"></label>
+<div class="testres" id="tres">Aún no has hecho el test. <a href="#test">Hacerlo ahora</a> (opcional).</div>
+<label class="chk"><input type="checkbox" id="c"> Acepto que Abdel me contacte para responder a mi solicitud de información.</label>
+<button class="b full" style="margin-top:18px" id="send" type="submit">Enviar mis datos</button>
+<p class="err" id="err" role="alert"></p>
+</form>
+</div>
+</div>
+<div class="w"><div class="cta"><div><h2>¿Hablamos de tu objetivo?</h2><p>También me encuentras en Instagram.</p></div><a class="b" href="https://instagram.com/AbdelJM11" target="_blank" rel="noopener">@AbdelJM11 en Instagram</a></div></div>
+</section>
+
+<footer><div class="w"><b style="color:var(--ink)">ABDEL. · Coaching de fuerza y resistencia</b> · © 2026
+<p style="margin-top:8px">La información de esta web es orientativa y no sustituye la valoración de profesionales sanitarios. El entrenamiento debe adaptarse al nivel, historial, posibles lesiones y necesidades individuales. Los datos que envías se usan solo para responder a tu solicitud.</p></div></footer>
+
+<script>
+{
+/* ===== CONFIGURACIÓN ===== */
+// Pega aquí la dirección de tu Google Apps Script (paso 2 de PASOS.md):
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyJ1b0bl2ZyiPE6cO1rSthenZVmxh-DPeIhvSe4Md6pfRqowTPxFLlxBq1SO9pUdk2g/exec';
+const WHATSAPP = '34671773743';
+/* ========================= */
+
+const $ = id => document.getElementById(id);
+
+// Fotos que aún no están subidas: mostrar un hueco con el nombre del archivo
+document.querySelectorAll('figure img').forEach(img => {
+  const marcar = () => img.closest('figure').classList.add('vacio');
+  if (img.complete && !img.naturalWidth) marcar();
+  img.addEventListener('error', marcar);
+});
+
+// ---- Test inicial ----
+const Q = [
+  ['¿Cómo entrenas actualmente?', ['Estoy empezando o retomando', 'Entreno, pero voy un poco por libre', 'Soy constante y quiero dar un salto']],
+  ['¿Qué quieres conseguir?', ['Ganar músculo y fuerza', 'Correr mejor', 'Las dos cosas a la vez']],
+  ['¿Cuántos días puedes entrenar?', ['3 días', '4 o 5 días', '6 días']]
+];
+const ans = []; let step = 0;
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
+
+function paso() {
+  const b = $('tbox'); b.replaceChildren();
+  if (step >= Q.length) {
+    const h = el('h3', '', 'Tu perfil: ' + ans[0] + ' · ' + ans[1].toLowerCase() + ' · ' + ans[2]);
+    h.style.marginBottom = '10px';
+    const p = el('p', 'm', 'Perfecto. Tus respuestas se enviarán con tu solicitud. Solo falta que me dejes tus datos.');
+    const a = el('a', 'b full', 'Continuar →'); a.href = '#contacto';
+    const r = el('button', 'back', '↺ Repetir el test'); r.type = 'button'; r.onclick = () => { step = 0; ans.length = 0; paso(); };
+    b.append(h, p, a, r);
+  } else {
+    const bar = el('div', 'bar'); Q.forEach((_, i) => { const e = el('i', i <= step ? 'on' : ''); bar.append(e); });
+    const h = el('h3', '', (step + 1) + '. ' + Q[step][0]); h.style.marginBottom = '10px';
+    b.append(bar, h);
+    Q[step][1].forEach(t => { const o = el('button', 'opt', t); o.type = 'button'; o.onclick = () => { ans[step] = t; step++; paso(); }; b.append(o); });
+    if (step > 0) { const k = el('button', 'back', '← Anterior'); k.type = 'button'; k.onclick = () => { step--; paso(); }; b.append(k); }
+  }
+  const tr = $('tres');
+  if (tr) {
+    if (ans.length === Q.length && step >= Q.length) tr.textContent = 'Test: ' + ans.join(' · ');
+    else { tr.textContent = 'Aún no has hecho el test. '; const a = el('a', '', 'Hacerlo ahora'); a.href = '#test'; tr.append(a, ' (opcional).'); }
+  }
+}
+paso();
+
+// ---- Formulario ----
+$('form').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const f = ev.target, err = $('err');
+  const n = $('n').value.trim(), t = $('t').value.trim(), o = $('o').value;
+  if (!n || !t || !o) { err.textContent = 'Rellena tu nombre, teléfono y objetivo.'; return; }
+  if (t.replace(/\D/g, '').length < 9) { err.textContent = 'Revisa el teléfono, parece incompleto.'; return; }
+  if (!$('c').checked) { err.textContent = 'Necesito que aceptes que te contacte.'; return; }
+  if (f.web.value) return; // anti-spam
+  err.textContent = '';
+  const test = ans.length === Q.length ? ans.join(' / ') : '';
+  const datos = { nombre: n, telefono: t, email: $('e').value.trim(), objetivo: o, test, mensaje: $('x').value.trim(), pagina: location.href };
+
+  const btn = $('send'); btn.disabled = true; btn.textContent = 'Enviando…';
+  let enviado = false;
+  if (SHEET_URL) {
+    try {
+      await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(datos) });
+      enviado = true;
+    } catch (e) { enviado = false; }
+  }
+
+  const msg = 'Hola Abdel, soy ' + n + '. Quiero información. Mi objetivo: ' + o + '. Mi teléfono: ' + t + '.' +
+    (test ? ' Test: ' + test + '.' : '') + (datos.mensaje ? ' ' + datos.mensaje : '');
+  const ok = el('div', 'ok');
+  ok.append(
+    el('h3', '', enviado ? '¡Recibido, ' + n.split(' ')[0] + '!' : 'Último paso, ' + n.split(' ')[0]),
+    el('p', '', enviado ? 'Ya tengo tus datos y te escribiré lo antes posible. Si quieres ir más rápido, mándame también un WhatsApp:' :
+      'Pulsa el botón para enviarme tus datos por WhatsApp y te respondo en cuanto pueda:')
+  );
+  const a = el('a', 'b wa full', 'Enviar por WhatsApp'); a.target = '_blank'; a.rel = 'noopener';
+  a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
+  ok.append(a);
+  $('fcard').replaceWith(ok);
+  ok.scrollIntoView({ block: 'center' });
+});
+}
+</script>
+</body></html>
