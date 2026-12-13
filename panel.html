@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Mis clientes · Abdel</title>
+<link rel="manifest" href="manifest-panel.json">
+<meta name="theme-color" content="#111820">
+<link rel="apple-touch-icon" href="iconos/panel-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mis clientes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="iconos/panel-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111820;--card:#1a2430;--card2:#202c3a;--ink:#f4f4ef;--mut:#9ba7b5;--lime:#d2ef7a;--red:#ff6b4a;--line:#293645;--blue:#7cc4ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,-apple-system,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 60px}
+.top{display:flex;align-items:center;gap:10px;margin:6px 0 16px}
+.top h1{font-size:28px;font-weight:900;margin:0;flex:1;letter-spacing:-.5px}
+.top h1 i{color:var(--lime);font-style:normal}
+.ico{background:var(--card);border:1px solid var(--line);border-radius:12px;height:42px;min-width:42px;padding:0 12px;cursor:pointer;font-weight:700;font-size:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+.chip{flex:none;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.chip b{margin-left:6px;color:var(--mut)}
+.chip.on{background:var(--lime);color:#111820;border-color:var(--lime)}.chip.on b{color:#111820}
+.bar{display:flex;gap:8px;margin-bottom:14px}
+.bar input,.bar select{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-width:0}
+.bar input{flex:1}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:10px;overflow:hidden}
+.c>.h{display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer}
+.av{width:44px;height:44px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-weight:900;color:var(--lime);flex:none}
+.h .t{flex:1;min-width:0}
+.h .n{font-weight:800;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h .s{color:var(--mut);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;flex:none}
+.st.Nuevo{background:var(--lime);color:#111820}.st.Contactado{background:#2b4a66;color:var(--blue)}
+.st.Cliente{background:#1f4d33;color:#7be0a0}.st.Descartado{background:#3a2a2a;color:#d49a90}
+.d{display:none;padding:0 14px 16px;border-top:1px solid var(--line)}
+.c.open .d{display:block}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.acts a{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:14px;padding:12px 6px;border-radius:12px;background:var(--card2);color:var(--ink)}
+.acts a.wa{background:#25d366;color:#0b2414}
+.acts a.off{opacity:.35;pointer-events:none}
+dl{margin:0 0 14px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px}
+dt{color:var(--mut)}dd{margin:0;word-break:break-word;white-space:pre-wrap}
+.lbl{color:var(--mut);font-size:13px;font-weight:700;margin:12px 0 6px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.seg button{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 2px;font-size:13px;font-weight:800;cursor:pointer}
+.seg button.on{background:var(--lime);color:#111820;border-color:var(--lime)}
+textarea{width:100%;min-height:80px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;resize:vertical}
+.save{width:100%;margin-top:10px;background:var(--lime);color:#111820;border:0;border-radius:12px;padding:13px;font-weight:900;cursor:pointer}
+.save:disabled{opacity:.5}
+.empty{text-align:center;color:var(--mut);padding:50px 10px}
+.login{max-width:380px;margin:18vh auto 0;padding:0 20px;text-align:center}
+.login .logo{width:84px;height:84px;border-radius:22px;margin:0 auto 18px;display:block}
+.login h1{font-size:30px;font-weight:900;margin:0 0 6px}
+.login p{color:var(--mut);margin:0 0 22px}
+.login input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;text-align:center}
+.err{color:var(--red);min-height:24px;font-weight:700;font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(120px);background:var(--lime);color:#111820;font-weight:800;padding:12px 20px;border-radius:99px;transition:transform .25s}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.load{color:var(--mut);text-align:center;padding:40px}
+</style></head><body>
+
+<div id="login" class="login" hidden>
+  <img class="logo" src="iconos/panel-192.png" alt="">
+  <h1>Mis clientes</h1>
+  <p>Panel privado de Abdel</p>
+  <form id="lf"><input id="clave" type="password" placeholder="Contraseña" autocomplete="current-password" required>
+  <button class="save" id="lb">Entrar</button></form>
+  <div class="err" id="lerr"></div>
+</div>
+
+<div id="app" class="wrap" hidden>
+  <div class="top"><h1>Mis <i>clientes</i></h1>
+    <button class="ico" id="rf" title="Actualizar">↻</button><button class="ico" id="out">Salir</button></div>
+  <div class="chips" id="chips"></div>
+  <div class="bar"><input id="q" type="search" placeholder="Buscar nombre, teléfono, objetivo…">
+    <select id="ord"><option value="new">Más recientes</option><option value="old">Más antiguos</option><option value="az">Nombre A-Z</option></select></div>
+  <div id="list"><div class="load">Cargando…</div></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// Misma dirección que el formulario de la web (index.html)
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyJ1b0bl2ZyiPE6cO1rSthenZVmxh-DPeIhvSe4Md6pfRqowTPxFLlxBq1SO9pUdk2g/exec';
+const ESTADOS = ['Nuevo', 'Contactado', 'Cliente', 'Descartado'];
+const $ = id => document.getElementById(id);
+let clientes = [], filtro = 'Todos', abierto = null;
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(datos) {
+  const r = await fetch(SHEET_URL, { method: 'POST', body: new URLSearchParams({ clave: localStorage.getItem('clave') || '', ...datos }) });
+  return r.json();
+}
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 1800); }
+function hace(iso) {
+  const d = new Date(iso); if (isNaN(d)) return '';
+  const dias = Math.floor((new Date().setHours(0,0,0,0) - new Date(d).setHours(0,0,0,0)) / 864e5);
+  return dias <= 0 ? 'Hoy' : dias === 1 ? 'Ayer' : dias < 30 ? 'Hace ' + dias + ' días' : d.toLocaleDateString('es-ES');
+}
+function numWa(t) { const n = String(t).replace(/\D/g, ''); return n.length === 9 ? '34' + n : n; }
+
+async function cargar() {
+  $('list').innerHTML = '<div class="load">Cargando…</div>';
+  try {
+    const r = await api({ accion: 'lista' });
+    if (!r.ok) { salir(r.error === 'clave' ? 'Contraseña incorrecta' : 'Error: ' + r.error); return; }
+    clientes = r.clientes; pintar();
+  } catch (e) { $('list').innerHTML = '<div class="empty">No se pudo conectar. Revisa tu conexión y pulsa ↻</div>'; }
+}
+
+function pintar() {
+  const cuenta = e => clientes.filter(c => e === 'Todos' || c.estado === e).length;
+  $('chips').innerHTML = ['Todos', ...ESTADOS].map(e => `<button class="chip ${e === filtro ? 'on' : ''}" data-f="${e}">${e}<b>${cuenta(e)}</b></button>`).join('');
+  const q = $('q').value.trim().toLowerCase();
+  let l = clientes.filter(c => (filtro === 'Todos' || c.estado === filtro) &&
+    (!q || [c.nombre, c.telefono, c.email, c.objetivo, c.notas].join(' ').toLowerCase().includes(q)));
+  const o = $('ord').value;
+  l.sort((a, b) => o === 'az' ? a.nombre.localeCompare(b.nombre) : (o === 'old' ? 1 : -1) * (new Date(a.fecha) - new Date(b.fecha)));
+  if (!l.length) { $('list').innerHTML = `<div class="empty">${clientes.length ? 'Nadie con este filtro.' : 'Todavía no hay clientes. Cuando alguien rellene el formulario de tu web, aparecerá aquí.'}</div>`; return; }
+  $('list').innerHTML = l.map(c => {
+    const wa = numWa(c.telefono), msg = encodeURIComponent(`¡Hola ${c.nombre}! Soy Abdel, he visto que has rellenado el formulario de mi web 💪`);
+    return `<div class="c ${abierto === c.fila ? 'open' : ''}" data-fila="${c.fila}">
+      <div class="h"><div class="av">${esc(c.nombre.trim().charAt(0).toUpperCase())}</div>
+        <div class="t"><div class="n">${esc(c.nombre)}</div><div class="s">${esc(hace(c.fecha))} · ${esc(c.objetivo || 'Sin objetivo')}</div></div>
+        <span class="st ${esc(c.estado)}">${esc(c.estado)}</span></div>
+      <div class="d">
+        <div class="acts"><a class="wa ${wa ? '' : 'off'}" href="https://wa.me/${wa}?text=${msg}" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="${wa ? '' : 'off'}" href="tel:${esc(c.telefono.replace(/[^\d+]/g, ''))}">Llamar</a>
+          <a class="${c.email ? '' : 'off'}" href="mailto:${esc(c.email)}">Email</a></div>
+        <dl><dt>Teléfono</dt><dd>${esc(c.telefono)}</dd><dt>Email</dt><dd>${esc(c.email || '—')}</dd>
+          <dt>Objetivo</dt><dd>${esc(c.objetivo || '—')}</dd><dt>Test</dt><dd>${esc(c.test || 'No lo hizo')}</dd>
+          <dt>Mensaje</dt><dd>${esc(c.mensaje || '—')}</dd><dt>Fecha</dt><dd>${esc(new Date(c.fecha).toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' }))}</dd></dl>
+        <div class="lbl">Estado</div>
+        <div class="seg">${ESTADOS.map(e => `<button data-e="${e}" class="${e === c.estado ? 'on' : ''}">${e}</button>`).join('')}</div>
+        <div class="lbl">Mis notas</div>
+        <textarea placeholder="Ej.: quiere bajar su 5K, le llamo el lunes, 2 días/semana…">${esc(c.notas)}</textarea>
+        <button class="save">Guardar</button>
+      </div></div>`;
+  }).join('');
+}
+
+$('chips').onclick = e => { const b = e.target.closest('.chip'); if (b) { filtro = b.dataset.f; pintar(); } };
+$('q').oninput = pintar; $('ord').onchange = pintar;
+$('list').onclick = async e => {
+  const card = e.target.closest('.c'); if (!card) return;
+  const fila = +card.dataset.fila, c = clientes.find(x => x.fila === fila);
+  if (e.target.closest('.h')) { abierto = abierto === fila ? null : fila; card.classList.toggle('open'); return; }
+  const seg = e.target.closest('.seg button');
+  if (seg) { card.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b === seg)); return; }
+  const sv = e.target.closest('.save');
+  if (sv) {
+    const estado = card.querySelector('.seg .on').dataset.e, notas = card.querySelector('textarea').value;
+    sv.disabled = true; sv.textContent = 'Guardando…';
+    try {
+      const r = await api({ accion: 'guardar', fila, estado, notas });
+      if (!r.ok) throw new Error(r.error);
+      c.estado = estado; c.notas = notas; pintar(); toast('Guardado ✓');
+    } catch (err) { sv.disabled = false; sv.textContent = 'Guardar'; toast('No se pudo guardar'); }
+  }
+};
+$('rf').onclick = cargar;
+function salir(msg) { localStorage.removeItem('clave'); $('app').hidden = true; $('login').hidden = false; $('lerr').textContent = msg || ''; }
+$('out').onclick = () => salir();
+$('lf').onsubmit = async e => {
+  e.preventDefault(); $('lerr').textContent = ''; $('lb').disabled = true; $('lb').textContent = 'Entrando…';
+  localStorage.setItem('clave', $('clave').value);
+  try {
+    const r = await api({ accion: 'lista' });
+    if (!r.ok) { salir(r.error === 'clave' ? 'Contraseña incorrecta' : 'Error: ' + r.error); }
+    else { clientes = r.clientes; $('login').hidden = true; $('app').hidden = false; pintar(); }
+  } catch (err) { localStorage.removeItem('clave'); $('lerr').textContent = 'No se pudo conectar. ¿Has actualizado el script de Google?'; }
+  $('lb').disabled = false; $('lb').textContent = 'Entrar';
+};
+if (localStorage.getItem('clave')) { $('app').hidden = false; cargar(); } else { $('login').hidden = false; }
+</script>
+</body></html>

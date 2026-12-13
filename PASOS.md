@@ -42,3 +42,10 @@ La columna «WhatsApp» tiene un enlace directo para escribir a cada persona, y 
 
 Ya están puestas en la carpeta `fotos` (hero, antes, pista, espalda, foto1 y foto2).
 Si algún día quieres cambiar una, sube otra con el mismo nombre y se reemplaza sola.
+
+## Panel privado «Mis clientes» y app en el móvil
+
+- Panel: https://abdel-coach.github.io/panel.html (no aparece en la web; protegido con contraseña).
+- La contraseña va SOLO en Apps Script (`const CLAVE_PANEL = '...'`), nunca en GitHub.
+- Después de cambiar el script: Implementar → Gestionar implementaciones → lápiz → Versión: «Nueva versión» → Implementar. Así la dirección no cambia.
+- Instalar como app en iPhone: abrir en Safari → Compartir → «Añadir a pantalla de inicio». En Android: Chrome → ⋮ → «Instalar aplicación».
