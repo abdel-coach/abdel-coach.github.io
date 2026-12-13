@@ -49,3 +49,11 @@ Si algún día quieres cambiar una, sube otra con el mismo nombre y se reemplaza
 - La contraseña va SOLO en Apps Script (`const CLAVE_PANEL = '...'`), nunca en GitHub.
 - Después de cambiar el script: Implementar → Gestionar implementaciones → lápiz → Versión: «Nueva versión» → Implementar. Así la dirección no cambia.
 - Instalar como app en iPhone: abrir en Safari → Compartir → «Añadir a pantalla de inicio». En Android: Chrome → ⋮ → «Instalar aplicación».
+
+## Zona de cada cliente («Mi zona»)
+
+- Página para clientes: https://abdel-coach.github.io/mi-zona.html (enlace «Mi zona» en la web).
+- En tu panel, abre un cliente → «Su zona» → «Crear acceso». Se le asigna un código (columna «Código» de la hoja).
+- «Mandar acceso» abre WhatsApp con su enlace y su código. Con eso solo ve lo suyo.
+- «Enviar a su zona»: título, texto y un enlace opcional (PDF o vídeo de Google Drive compartido como «Cualquier persona con el enlace», YouTube…).
+- Lo enviado se guarda en la pestaña «Contenido» de la hoja.

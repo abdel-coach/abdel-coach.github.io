@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Mi zona · Abdel Coach</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#111820">
+<link rel="apple-touch-icon" href="iconos/app-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Abdel Coach">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="iconos/app-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111820;--card:#1a2430;--card2:#202c3a;--ink:#f4f4ef;--mut:#9ba7b5;--lime:#d2ef7a;--red:#ff6b4a;--line:#293645}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,-apple-system,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:18px 18px 60px}
+.top{display:flex;align-items:center;gap:10px;margin:6px 0 22px}
+.top a{font-weight:900;font-size:22px;color:var(--ink);text-decoration:none;flex:1}.top a i{color:var(--lime);font-style:normal}
+.ico{background:var(--card);border:1px solid var(--line);border-radius:12px;height:40px;min-width:40px;padding:0 12px;cursor:pointer;font-weight:700;font-size:14px}
+h1{font-size:34px;line-height:1.1;font-weight:900;margin:0 0 6px;letter-spacing:-.5px}h1 span{color:var(--lime)}
+.sub{color:var(--mut);margin:0 0 24px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px}
+.it .f{color:var(--lime);font-size:13px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.it h2{font-size:22px;margin:4px 0 8px;font-weight:900;line-height:1.2}
+.it p{margin:0;white-space:pre-wrap;word-break:break-word;color:#dfe3e7}
+.it a.b{display:inline-block;margin-top:14px;background:var(--lime);color:#111820;font-weight:900;text-decoration:none;padding:12px 18px;border-radius:12px}
+.empty{text-align:center;color:var(--mut);background:var(--card);border:1px dashed var(--line);border-radius:20px;padding:40px 20px}
+.login{max-width:380px;margin:14vh auto 0;padding:0 20px;text-align:center}
+.login img{width:84px;height:84px;border-radius:22px;margin:0 auto 18px;display:block}
+.login h1{font-size:30px}
+.login p{color:var(--mut);margin:0 0 22px}
+.login input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;text-align:center;text-transform:uppercase;letter-spacing:3px;font-weight:800}
+.go{width:100%;background:var(--lime);color:#111820;border:0;border-radius:14px;padding:14px;font-weight:900;cursor:pointer}
+.go:disabled{opacity:.5}
+.err{color:var(--red);min-height:24px;font-weight:700;font-size:14px;margin-top:8px}
+.back{display:inline-block;margin-top:26px;color:var(--mut);font-size:15px}
+.load{color:var(--mut);text-align:center;padding:40px}
+.tip{color:var(--mut);font-size:14px;text-align:center;margin-top:26px}
+</style></head><body>
+
+<div id="login" class="login" hidden>
+  <img src="iconos/app-192.png" alt="">
+  <h1>Mi zona</h1>
+  <p>Escribe el código que te ha enviado Abdel para ver tus planes.</p>
+  <form id="lf"><input id="cod" placeholder="XXXX-XXXX" autocomplete="off" autocapitalize="characters" required maxlength="12">
+  <button class="go" id="lb">Entrar</button></form>
+  <div class="err" id="lerr"></div>
+  <a class="back" href="./">← Volver a la web</a>
+</div>
+
+<div id="app" class="wrap" hidden>
+  <div class="top"><a href="./">ABDEL<i>.</i></a><button class="ico" id="rf" title="Actualizar">↻</button><button class="ico" id="out">Salir</button></div>
+  <h1>Hola, <span id="nom"></span> 💪</h1>
+  <p class="sub">Aquí tienes todo lo que te he preparado. Solo tú puedes verlo.</p>
+  <div id="list"><div class="load">Cargando…</div></div>
+  <p class="tip">Consejo: añade esta página a tu pantalla de inicio para tenerla como app.</p>
+</div>
+
+<script>
+// Misma dirección que el formulario de la web (index.html)
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyJ1b0bl2ZyiPE6cO1rSthenZVmxh-DPeIhvSe4Md6pfRqowTPxFLlxBq1SO9pUdk2g/exec';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function fecha(iso) { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' }); }
+
+async function cargar() {
+  const codigo = localStorage.getItem('codigo') || '';
+  const r = await fetch(SHEET_URL, { method: 'POST', body: new URLSearchParams({ accion: 'mizona', codigo }) }).then(x => x.json());
+  if (!r.ok) throw new Error(r.error);
+  $('nom').textContent = r.nombre;
+  $('list').innerHTML = r.envios.length ? r.envios.map(e => `<div class="it">
+      <div class="f">${esc(fecha(e.fecha))}</div><h2>${esc(e.titulo)}</h2>
+      ${e.texto ? `<p>${esc(e.texto)}</p>` : ''}
+      ${/^https:\/\//.test(e.enlace) ? `<a class="b" href="${esc(e.enlace)}" target="_blank" rel="noopener">Abrir</a>` : ''}
+    </div>`).join('')
+    : '<div class="empty">Todavía no tienes nada aquí.<br>En cuanto Abdel te mande tu plan, aparecerá en esta pantalla.</div>';
+  $('login').hidden = true; $('app').hidden = false;
+}
+function salir(msg) { localStorage.removeItem('codigo'); $('app').hidden = true; $('login').hidden = false; $('lerr').textContent = msg || ''; }
+async function entrar() {
+  try { await cargar(); }
+  catch (e) { salir(e.message === 'codigo' ? 'Código incorrecto. Revisa el que te mandó Abdel.' : 'No se pudo conectar. Inténtalo de nuevo.'); }
+}
+$('lf').onsubmit = async e => {
+  e.preventDefault(); $('lerr').textContent = '';
+  $('lb').disabled = true; $('lb').textContent = 'Entrando…';
+  localStorage.setItem('codigo', $('cod').value.trim().toUpperCase());
+  await entrar();
+  $('lb').disabled = false; $('lb').textContent = 'Entrar';
+};
+$('out').onclick = () => salir();
+$('rf').onclick = () => { $('list').innerHTML = '<div class="load">Cargando…</div>'; entrar(); };
+// Permite entrar directamente con un enlace tipo mi-zona.html#ABCD-EFGH
+if (/^#[A-Z2-9]{4}-[A-Z2-9]{4}$/i.test(location.hash)) { localStorage.setItem('codigo', location.hash.slice(1).toUpperCase()); history.replaceState(null, '', location.pathname); }
+if (localStorage.getItem('codigo')) { $('app').hidden = false; entrar(); } else { $('login').hidden = false; }
+</script>
+</body></html>

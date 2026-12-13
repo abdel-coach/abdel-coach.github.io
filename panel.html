@@ -62,6 +62,18 @@ textarea{width:100%;min-height:80px;background:var(--bg);border:1px solid var(--
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(120px);background:var(--lime);color:#111820;font-weight:800;padding:12px 20px;border-radius:99px;transition:transform .25s}
 .toast.show{transform:translateX(-50%) translateY(0)}
 .load{color:var(--mut);text-align:center;padding:40px}
+.zona{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
+.zona h3{margin:0 0 4px;font-size:17px;font-weight:900}.zona h3 i{color:var(--lime);font-style:normal}
+.cod{display:flex;align-items:center;gap:8px;margin:8px 0}
+.cod b{font:900 20px ui-monospace,Menlo,monospace;letter-spacing:2px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;flex:1;text-align:center}
+.mini{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-weight:800;font-size:13px;cursor:pointer;text-decoration:none;color:var(--ink);white-space:nowrap}
+.mini.off{opacity:.35;pointer-events:none}
+.mini.wa{background:#25d366;color:#0b2414;border-color:#25d366}
+.zona input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.env{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;display:flex;gap:10px;align-items:flex-start}
+.env div{flex:1;min-width:0}.env b{display:block}.env small{color:var(--mut)}
+.env button{background:none;border:0;color:var(--red);font-weight:800;cursor:pointer;padding:4px}
+.ghostb{width:100%;margin-top:6px;background:var(--card2);border:1px solid var(--lime);color:var(--lime);border-radius:12px;padding:12px;font-weight:900;cursor:pointer}
 </style></head><body>
 
 <div id="login" class="login" hidden>
@@ -87,6 +99,7 @@ textarea{width:100%;min-height:80px;background:var(--bg);border:1px solid var(--
 // Misma dirección que el formulario de la web (index.html)
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyJ1b0bl2ZyiPE6cO1rSthenZVmxh-DPeIhvSe4Md6pfRqowTPxFLlxBq1SO9pUdk2g/exec';
 const ESTADOS = ['Nuevo', 'Contactado', 'Cliente', 'Descartado'];
+const ZONA_URL = 'https://abdel-coach.github.io/mi-zona.html';
 const $ = id => document.getElementById(id);
 let clientes = [], filtro = 'Todos', abierto = null;
 
@@ -104,7 +117,7 @@ function hace(iso) {
 function numWa(t) { const n = String(t).replace(/\D/g, ''); return n.length === 9 ? '34' + n : n; }
 
 async function cargar() {
-  $('list').innerHTML = '<div class="load">Cargando…</div>';
+  if (!clientes.length) $('list').innerHTML = '<div class="load">Cargando…</div>';
   try {
     const r = await api({ accion: 'lista' });
     if (!r.ok) { salir(r.error === 'clave' ? 'Contraseña incorrecta' : 'Error: ' + r.error); return; }
@@ -139,6 +152,19 @@ function pintar() {
         <div class="lbl">Mis notas</div>
         <textarea placeholder="Ej.: quiere bajar su 5K, le llamo el lunes, 2 días/semana…">${esc(c.notas)}</textarea>
         <button class="save">Guardar</button>
+        <div class="zona"><h3>Su <i>zona</i></h3>
+          ${c.codigo ? `<div class="m" style="color:var(--mut);font-size:14px">Solo esta persona, con este código, ve lo que le mandes.</div>
+            <div class="cod"><b>${esc(c.codigo)}</b>
+            <a class="mini wa ${wa ? '' : 'off'}" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(`¡Hola ${c.nombre.trim().split(' ')[0]}! 💪 Ya tienes tu zona de cliente, donde te iré dejando tus planes y rutinas.\n\n👉 Entra aquí: ${ZONA_URL}#${c.codigo}\n🔑 Tu código: ${c.codigo}\n\nConsejo: añádela a tu pantalla de inicio para tenerla como app.`)}">Mandar acceso</a></div>
+            <div class="lbl">Mandarle algo</div>
+            <input class="et" placeholder="Título (ej.: Plan semana 1)" maxlength="200">
+            <textarea class="ex" placeholder="Lo que quieras: rutina, series, dieta, consejos…"></textarea>
+            <input class="el" type="url" placeholder="Enlace opcional (PDF, vídeo de Drive, YouTube…)" style="margin-top:8px">
+            <button class="ghostb envb">Enviar a su zona</button>
+            ${c.envios.length ? '<div class="lbl">Ya enviado</div>' + c.envios.map(e => `<div class="env"><div><b>${esc(e.titulo)}</b><small>${esc(hace(e.fecha))}${e.enlace ? ' · con enlace' : ''}</small></div><button class="borr" data-id="${e.id}">Borrar</button></div>`).join('') : ''}`
+          : `<div style="color:var(--mut);font-size:14px">Crea su acceso para mandarle planes, rutinas o lo que quieras. Solo lo verá él.</div>
+            <button class="ghostb codb">Crear acceso para ${esc(c.nombre.trim().split(' ')[0])}</button>`}
+        </div>
       </div></div>`;
   }).join('');
 }
@@ -156,11 +182,35 @@ $('list').onclick = async e => {
     const estado = card.querySelector('.seg .on').dataset.e, notas = card.querySelector('textarea').value;
     sv.disabled = true; sv.textContent = 'Guardando…';
     try {
-      const r = await api({ accion: 'guardar', fila, estado, notas });
+      const r = await api({ accion: 'guardar', fila, nombre: c.nombre, estado, notas });
       if (!r.ok) throw new Error(r.error);
       c.estado = estado; c.notas = notas; pintar(); toast('Guardado ✓');
-    } catch (err) { sv.disabled = false; sv.textContent = 'Guardar'; toast('No se pudo guardar'); }
+    } catch (err) { sv.disabled = false; sv.textContent = 'Guardar'; toast(err.message === 'recarga' ? 'La hoja ha cambiado: pulsa ↻' : 'No se pudo guardar'); }
+    return;
   }
+  const btn = e.target.closest('.codb, .envb, .borr');
+  if (!btn) return;
+  btn.disabled = true;
+  try {
+    let r;
+    if (btn.classList.contains('codb')) {
+      r = await api({ accion: 'codigo', fila, nombre: c.nombre });
+      if (r.ok) { c.codigo = r.codigo; c.envios = c.envios || []; toast('Acceso creado ✓'); }
+    } else if (btn.classList.contains('envb')) {
+      const titulo = card.querySelector('.et').value.trim(), texto = card.querySelector('.ex').value, enlace = card.querySelector('.el').value.trim();
+      if (!titulo) { toast('Ponle un título'); btn.disabled = false; return; }
+      if (enlace && !/^https:\/\//.test(enlace)) { toast('El enlace debe empezar por https://'); btn.disabled = false; return; }
+      btn.textContent = 'Enviando…';
+      r = await api({ accion: 'enviar', codigo: c.codigo, titulo, texto, enlace });
+      if (r.ok) { toast('Enviado a su zona ✓'); return cargar(); }
+    } else {
+      if (!confirm('¿Borrar este envío? El cliente dejará de verlo.')) { btn.disabled = false; return; }
+      r = await api({ accion: 'borrar', id: btn.dataset.id, codigo: c.codigo });
+      if (r.ok) { toast('Borrado'); return cargar(); }
+    }
+    if (!r.ok) throw new Error(r.error);
+    pintar();
+  } catch (err) { btn.disabled = false; toast(err.message === 'recarga' ? 'La hoja ha cambiado: pulsa ↻' : 'No se pudo hacer'); }
 };
 $('rf').onclick = cargar;
 function salir(msg) { localStorage.removeItem('clave'); $('app').hidden = true; $('login').hidden = false; $('lerr').textContent = msg || ''; }
