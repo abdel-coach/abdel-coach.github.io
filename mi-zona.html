@@ -61,7 +61,7 @@ h1{font-size:34px;line-height:1.1;font-weight:900;margin:0 0 6px;letter-spacing:
 
 <script>
 // Misma dirección que el formulario de la web (index.html)
-const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyJ1b0bl2ZyiPE6cO1rSthenZVmxh-DPeIhvSe4Md6pfRqowTPxFLlxBq1SO9pUdk2g/exec';
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyQUjdWJXNBcMGpwWDi_wokEDqa-MTYQUOD7jaCSYAPnOtJB-JoGVqHiBC5E6_U1LzG/exec';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function fecha(iso) { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' }); }
