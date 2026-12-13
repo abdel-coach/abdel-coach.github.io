@@ -99,6 +99,7 @@ textarea{width:100%;min-height:80px;background:var(--bg);border:1px solid var(--
 // Misma dirección que el formulario de la web (index.html)
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyJ1b0bl2ZyiPE6cO1rSthenZVmxh-DPeIhvSe4Md6pfRqowTPxFLlxBq1SO9pUdk2g/exec';
 const ESTADOS = ['Nuevo', 'Contactado', 'Cliente', 'Descartado'];
+const VIEJO = 'Google sigue usando el script antiguo. En Apps Script: guarda, y luego Implementar → Gestionar implementaciones → ✏️ → Nueva versión → Implementar.';
 const ZONA_URL = 'https://abdel-coach.github.io/mi-zona.html';
 const $ = id => document.getElementById(id);
 let clientes = [], filtro = 'Todos', abierto = null;
@@ -121,6 +122,7 @@ async function cargar() {
   try {
     const r = await api({ accion: 'lista' });
     if (!r.ok) { salir(r.error === 'clave' ? 'Contraseña incorrecta' : 'Error: ' + r.error); return; }
+    if (!Array.isArray(r.clientes)) { salir(VIEJO); return; }
     clientes = r.clientes; pintar();
   } catch (e) { $('list').innerHTML = '<div class="empty">No se pudo conectar. Revisa tu conexión y pulsa ↻</div>'; }
 }
@@ -221,6 +223,7 @@ $('lf').onsubmit = async e => {
   try {
     const r = await api({ accion: 'lista' });
     if (!r.ok) { salir(r.error === 'clave' ? 'Contraseña incorrecta' : 'Error: ' + r.error); }
+    else if (!Array.isArray(r.clientes)) { salir(VIEJO); }
     else { clientes = r.clientes; $('login').hidden = true; $('app').hidden = false; pintar(); }
   } catch (err) { localStorage.removeItem('clave'); $('lerr').textContent = 'No se pudo conectar. ¿Has actualizado el script de Google?'; }
   $('lb').disabled = false; $('lb').textContent = 'Entrar';
