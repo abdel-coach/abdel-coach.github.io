@@ -127,6 +127,17 @@ async function cargar() {
   } catch (e) { $('list').innerHTML = '<div class="empty">No se pudo conectar. Revisa tu conexión y pulsa ↻</div>'; }
 }
 
+// Mensaje con el acceso del cliente: lo usan WhatsApp y el botón de copiar
+const msgAcceso = c => `¡Hola ${c.nombre.trim().split(' ')[0]}! 💪 Ya tienes tu zona de cliente, donde te iré dejando tus planes y rutinas.\n\n👉 Entra aquí: ${ZONA_URL}#${c.codigo}\n🔑 Tu código: ${c.codigo}\n\nConsejo: añádela a tu pantalla de inicio para tenerla como app.`;
+async function copiar(txt) {
+  try { await navigator.clipboard.writeText(txt); return true; } catch (e) { /* navegador antiguo o sin permiso */ }
+  const t = document.createElement('textarea');
+  t.value = txt; t.style.cssText = 'position:fixed;top:0;opacity:0';
+  document.body.append(t); t.select(); t.setSelectionRange(0, txt.length);
+  const ok = document.execCommand('copy'); t.remove();
+  return ok;
+}
+
 function pintar() {
   const cuenta = e => clientes.filter(c => e === 'Todos' || c.estado === e).length;
   $('chips').innerHTML = ['Todos', ...ESTADOS].map(e => `<button class="chip ${e === filtro ? 'on' : ''}" data-f="${e}">${e}<b>${cuenta(e)}</b></button>`).join('');
@@ -157,7 +168,8 @@ function pintar() {
         <div class="zona"><h3>Su <i>zona</i></h3>
           ${c.codigo ? `<div class="m" style="color:var(--mut);font-size:14px">Solo esta persona, con este código, ve lo que le mandes.</div>
             <div class="cod"><b>${esc(c.codigo)}</b>
-            <a class="mini wa ${wa ? '' : 'off'}" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(`¡Hola ${c.nombre.trim().split(' ')[0]}! 💪 Ya tienes tu zona de cliente, donde te iré dejando tus planes y rutinas.\n\n👉 Entra aquí: ${ZONA_URL}#${c.codigo}\n🔑 Tu código: ${c.codigo}\n\nConsejo: añádela a tu pantalla de inicio para tenerla como app.`)}">Mandar acceso</a></div>
+            <a class="mini wa ${wa ? '' : 'off'}" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(msgAcceso(c))}">Mandar acceso</a></div>
+            <button class="ghostb copb">Copiar mensaje (para Instagram)</button>
             <div class="lbl">Mandarle algo</div>
             <input class="et" placeholder="Título (ej.: Plan semana 1)" maxlength="200">
             <textarea class="ex" placeholder="Lo que quieras: rutina, series, dieta, consejos…"></textarea>
@@ -188,6 +200,10 @@ $('list').onclick = async e => {
       if (!r.ok) throw new Error(r.error);
       c.estado = estado; c.notas = notas; pintar(); toast('Guardado ✓');
     } catch (err) { sv.disabled = false; sv.textContent = 'Guardar'; toast(err.message === 'recarga' ? 'La hoja ha cambiado: pulsa ↻' : 'No se pudo guardar'); }
+    return;
+  }
+  if (e.target.closest('.copb')) {
+    toast(await copiar(msgAcceso(c)) ? 'Mensaje copiado ✓' : 'No se pudo copiar');
     return;
   }
   const btn = e.target.closest('.codb, .envb, .borr');
