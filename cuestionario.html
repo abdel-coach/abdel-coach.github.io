@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Cuestionario · Abdel Coach</title>
+<meta name="theme-color" content="#111820">
+<link rel="icon" href="iconos/app-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#111820;--card:#1a2430;--ink:#f4f4ef;--mut:#aab5c2;--lime:#d2ef7a;--red:#ff8a70;--line:#3a4957}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Archivo,system-ui,sans-serif}
+.w{max-width:640px;margin:0 auto;padding:22px 18px 60px}
+.top{font-weight:900;font-size:22px}.top i{color:var(--lime);font-style:normal}
+h1{font-size:36px;line-height:1.06;font-weight:900;letter-spacing:-.5px;margin:22px 0 8px}
+.sub{color:var(--mut);margin:0 0 10px}
+h2{font-size:24px;font-weight:900;margin:38px 0 4px;color:var(--lime)}
+.q{border:0;padding:0;margin:22px 0 0}.q>legend,.q>label{display:block;font-weight:800;font-size:18px;line-height:1.3;margin-bottom:9px;padding:0}
+small{font-weight:500;color:var(--mut);font-size:15px}
+input:not([type=radio],[type=checkbox]),textarea{width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+textarea{min-height:84px;resize:vertical}::placeholder{color:#8d9aa8}
+.o{display:flex;flex-wrap:wrap;gap:9px}.o label{position:relative;cursor:pointer}
+.o input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.o span{display:block;padding:11px 16px;border:1px solid var(--line);background:var(--card);border-radius:14px;font-weight:700}
+.o input:checked+span{background:var(--lime);border-color:var(--lime);color:#111820}
+.o input:focus-visible+span,input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mal>legend,.mal>label{color:var(--red)}
+.chk{display:flex;gap:12px;align-items:flex-start;margin-top:32px;font-size:16px}.chk input{width:24px;height:24px;flex:none;accent-color:var(--lime);margin:0}
+.b{display:block;width:100%;margin-top:14px;padding:16px;border:0;border-radius:14px;background:var(--lime);color:#111820;font:900 18px Archivo,system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.b.s{background:var(--card);color:var(--ink);border:1px solid var(--line)}.b:disabled{opacity:.55}
+.err{color:var(--red);font-weight:700;min-height:26px;margin:12px 0 0}
+.hp{position:absolute;left:-9999px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:16px;background:var(--card);border-radius:14px;padding:16px;margin:22px 0 0}
+</style></head><body><main class="w">
+<div class="top">ABDEL<i>.</i></div>
+<form id="f" novalidate>
+<h1>Cuéntame cómo entrenas</h1>
+<p class="sub">Son unos 3 minutos. Toca las respuestas y al final pulsa enviar. Con esto preparo tu plan.</p>
+<div id="qs"></div>
+<label class="hp" aria-hidden="true">No rellenar<input id="web" tabindex="-1" autocomplete="off"></label>
+<label class="chk"><input type="checkbox" id="ok"><span>Acepto que Abdel guarde estas respuestas, también las de salud, para preparar mi plan y contactarme.</span></label>
+<p class="err" id="err" role="alert"></p>
+<button class="b" id="env">Enviar a Abdel</button>
+</form>
+<section id="fin" hidden tabindex="-1"><h1 id="ft"></h1><p class="sub" id="fp"></p>
+<a class="b" id="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+<button class="b s" id="cp" type="button">Copiar mis respuestas</button>
+<pre id="res"></pre></section>
+</main>
+<script>{
+// Misma dirección y teléfono que el formulario de la web (index.html)
+const SHEET_URL='https://script.google.com/macros/s/AKfycbyQUjdWJXNBcMGpwWDi_wokEDqa-MTYQUOD7jaCSYAPnOtJB-JoGVqHiBC5E6_U1LzG/exec',WHATSAPP='34671773743';
+const $=i=>document.getElementById(i);
+// id, pregunta, tipo (t texto, a texto largo, r una opción, c varias), etiqueta corta, opciones/extra
+// si: solo se muestra cuando se cumple · op: opcional
+const corre=v=>v.tipo&&v.tipo!=='Solo fuerza',casa=v=>/Casa|dos/.test(v.lugar||'');
+const Q=[
+['h','Tus datos'],
+['nombre','Nombre y apellido','t','Nombre',{ph:'Tu nombre',ac:'name',max:80}],
+['edad','¿Cuántos años tienes?','t','Edad',{ph:'Ej.: 34',im:'numeric',max:3}],
+['tel','Teléfono / WhatsApp','t','Teléfono',{ph:'+34 600 000 000',ac:'tel',ty:'tel',max:25,nota:'Con el prefijo de tu país'}],
+['email','Email','t','Email',{ph:'tucorreo@ejemplo.com',ac:'email',ty:'email',max:100,op:1}],
+['h','Tu objetivo'],
+['tipo','¿Qué quieres entrenar?','r','Quiere',{o:['Solo fuerza','Fuerza y correr','Solo correr']}],
+['busca','¿Qué buscas?','c','Busca',{o:['Ganar músculo','Perder grasa','Correr mejor','Sentirme bien']}],
+['motivo','¿Por qué quieres empezar ahora?','a','Motivo',{ph:'Cuéntame con tus palabras',max:200,op:1}],
+['h','Tu entreno'],
+['exp','¿Cuánto llevas entrenando?','r','Experiencia',{o:['Empiezo de cero','Menos de 6 meses','6 meses a 2 años','Más de 2 años']}],
+['ahora','¿Cuántos días entrenas ahora?','r','Días ahora',{o:['0','1','2','3','4','5','6','7']}],
+['puede','¿Cuántos días puedes entrenar?','r','Días que puede',{o:['2','3','4','5','6','7']}],
+['tiempo','¿Cuánto tiempo tienes por sesión?','r','Tiempo',{o:['30 min','45 min','1 hora','1 h 30 o más']}],
+['lugar','¿Dónde entrenas fuerza?','r','Lugar',{o:['Gimnasio','Casa','Los dos'],si:v=>v.tipo!=='Solo correr'}],
+['mat','¿Qué material tienes en casa?','c','Material',{o:['Mancuernas','Barra','Barra Z','Bandas','Pesa rusa','Banco','Nada'],si:v=>v.tipo!=='Solo correr'&&casa(v)}],
+['km','¿Cuántos km corres por semana?','r','Km/semana',{o:['0','1–10','10–20','20–30','Más de 30'],si:corre}],
+['trote','¿Cuánto puedes trotar sin parar?','r','Trota sin parar',{o:['Menos de 5 min','5–10 min','10–20 min','20–40 min','Más de 40 min'],si:corre}],
+['marca','¿Tu tiempo en 5 km?','t','5 km',{ph:'Ej.: 28:30, o «no lo sé»',max:30,op:1,si:corre}],
+['h','Tu día a día'],
+['trabajo','¿Cómo es tu trabajo?','r','Trabajo',{o:['Sentado','De pie','Con esfuerzo físico','Variado']}],
+['sueno','¿Cuántas horas duermes?','r','Duerme',{o:['Menos de 6','6','7','8 o más']}],
+['comida','¿Cómo comes?','r','Come',{o:['Bien casi siempre','Regular','Mal','No lo sé']}],
+['h','Tu salud'],
+['lesion','¿Tienes alguna lesión o molestia?','r','Lesión',{o:['No','Sí']}],
+['lesion2','¿Cuál, y cuánto te duele de 0 a 10?','a','Detalle lesión',{ph:'Ej.: codo derecho, un 3',max:200,si:v=>v.lesion==='Sí'}],
+['salud','¿Tienes algún problema de salud o tomas medicación?','r','Salud/medicación',{o:['No','Sí'],nota:'Por ejemplo corazón, tensión, tiroides, asma o diabetes'}],
+['salud2','¿Cuál, y qué medicación tomas?','a','Detalle salud',{ph:'Cuéntame lo que deba saber',max:200,si:v=>v.salud==='Sí'}],
+['sint','Al hacer ejercicio, ¿has notado dolor en el pecho, desmayos o palpitaciones?','r','Síntomas al ejercicio',{o:['No','Sí']}],
+['extra','¿Algo más que quieras contarme?','a','Extra',{max:150,op:1}]
+];
+const P=Q.filter(q=>q[0]!=='h');
+$('qs').innerHTML=Q.map(q=>{
+  if(q[0]==='h')return `<h2>${q[1]}</h2>`;
+  const [id,t,k,,x]=q,n=(x.op?' <small>(opcional)</small>':k==='c'?' <small>(puedes elegir varias)</small>':'')+(x.nota?`<br><small>${x.nota}</small>`:'');
+  if(k==='r'||k==='c')return `<fieldset class="q" id="q-${id}"><legend>${t}${n}</legend><div class="o">${x.o.map((o,i)=>`<label><input type="${k==='r'?'radio':'checkbox'}" name="${id}" id="${id}-${i}" value="${o}"><span>${o}</span></label>`).join('')}</div></fieldset>`;
+  const at=`id="${id}" name="${id}" maxlength="${x.max}" placeholder="${x.ph||''}"`;
+  return `<div class="q" id="q-${id}"><label for="${id}">${t}${n}</label>${k==='a'?`<textarea ${at}></textarea>`:`<input ${at} type="${x.ty||'text'}" ${x.im?`inputmode="${x.im}"`:''} autocomplete="${x.ac||'off'}">`}</div>`;
+}).join('');
+const leer=()=>{const v={};for(const [id,,k] of P)v[id]=k==='r'||k==='c'?[...document.querySelectorAll(`[name="${id}"]:checked`)].map(e=>e.value).join(', '):$(id).value.trim().replace(/\s+/g,' ');return v};
+const visible=(q,v)=>!q[4].si||q[4].si(v);
+const pinta=()=>{const v=leer();P.forEach(q=>$('q-'+q[0]).hidden=!visible(q,v))};
+$('f').addEventListener('input',e=>{pinta();e.target.closest('.q')?.classList.remove('mal')});pinta();
+// «Nada» y el resto de material no van juntos
+$('q-mat').addEventListener('change',e=>{if(!e.target.checked)return;document.querySelectorAll('[name=mat]').forEach(m=>{if((e.target.value==='Nada')!==(m.value==='Nada'))m.checked=false})});
+
+$('f').onsubmit=async e=>{
+  e.preventDefault();const v=leer(),err=$('err');err.textContent='';
+  const vis=P.filter(q=>visible(q,v));
+  const mal=vis.filter(([id,,,,x])=>(!x.op&&!v[id])||(id==='tel'&&v.tel.replace(/\D/g,'').length<9)||(id==='edad'&&!(/^\d+$/.test(v.edad)&&+v.edad>=10&&+v.edad<=99)));
+  P.forEach(q=>$('q-'+q[0]).classList.toggle('mal',mal.includes(q)));
+  if(mal.length){err.textContent=mal.length===1?'Te falta 1 respuesta o está mal. Está en rojo.':`Te faltan ${mal.length} respuestas o están mal. Están en rojo.`;$('q-'+mal[0][0]).scrollIntoView({block:'center'});return}
+  if(!$('ok').checked){err.textContent='Marca la casilla para poder enviarlo.';return}
+  if($('web').value)return;
+  const linea=ids=>vis.filter(q=>ids.includes(q[0])&&v[q[0]]).map(q=>q[3]+': '+v[q[0]]);
+  const A=linea(['edad','tipo','exp','ahora','puede','tiempo','lugar','mat','km','trote','marca','trabajo','sueno','comida']),B=linea(['sint','lesion','lesion2','salud','salud2','motivo','extra']);
+  const b=$('env');b.disabled=true;b.textContent='Enviando…';let bien=false;
+  try{const r=await fetch(SHEET_URL,{method:'POST',body:new URLSearchParams({nombre:v.nombre,telefono:v.tel,email:v.email,objetivo:v.busca,test:A.join(' · '),mensaje:'CUESTIONARIO · '+B.join(' · '),pagina:location.origin+location.pathname})}).then(x=>x.json());bien=r.ok===true}catch{}
+  b.disabled=false;b.textContent='Enviar a Abdel';
+  const txt=['Cuestionario de '+v.nombre,'Teléfono: '+v.tel,'Busca: '+v.busca,...A,...B].join('\n');
+  $('res').textContent=txt;$('wa').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(txt);
+  const n=v.nombre.split(' ')[0];
+  $('ft').textContent=bien?`¡Recibido, ${n}!`:`Falta un paso, ${n}`;
+  $('fp').textContent=bien?'Ya tengo tus respuestas y te escribo en cuanto las vea. No tienes que hacer nada más.':'No se ha podido enviar solo. Mándame tus respuestas por WhatsApp, o cópialas y pégalas en nuestro chat de Instagram.';
+  $('wa').hidden=bien;$('f').hidden=true;$('fin').hidden=false;scrollTo(0,0);$('fin').focus({preventScroll:true});
+};
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('res').textContent);$('cp').textContent='Copiado'}catch{const r=document.createRange();r.selectNodeContents($('res'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('cp').textContent='Texto seleccionado: cópialo'}};
+}</script></body></html>
