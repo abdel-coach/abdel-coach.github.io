@@ -51,6 +51,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:16px;back
 // Misma dirección y teléfono que el formulario de la web (index.html)
 const SHEET_URL='https://script.google.com/macros/s/AKfycbyQUjdWJXNBcMGpwWDi_wokEDqa-MTYQUOD7jaCSYAPnOtJB-JoGVqHiBC5E6_U1LzG/exec',WHATSAPP='34671773743';
 const $=i=>document.getElementById(i);
+// Si cambias una etiqueta corta, cámbiala también en PREGUNTAS (panel.html)
 // id, pregunta, tipo (t texto, a texto largo, r una opción, c varias), etiqueta corta, opciones/extra
 // si: solo se muestra cuando se cumple · op: opcional
 const corre=v=>v.tipo&&v.tipo!=='Solo fuerza',casa=v=>/Casa|dos/.test(v.lugar||'');
@@ -94,7 +95,7 @@ $('qs').innerHTML=Q.map(q=>{
   const at=`id="${id}" name="${id}" maxlength="${x.max}" placeholder="${x.ph||''}"`;
   return `<div class="q" id="q-${id}"><label for="${id}">${t}${n}</label>${k==='a'?`<textarea ${at}></textarea>`:`<input ${at} type="${x.ty||'text'}" ${x.im?`inputmode="${x.im}"`:''} autocomplete="${x.ac||'off'}">`}</div>`;
 }).join('');
-const leer=()=>{const v={};for(const [id,,k] of P)v[id]=k==='r'||k==='c'?[...document.querySelectorAll(`[name="${id}"]:checked`)].map(e=>e.value).join(', '):$(id).value.trim().replace(/\s+/g,' ');return v};
+const leer=()=>{const v={};for(const [id,,k] of P)v[id]=k==='r'||k==='c'?[...document.querySelectorAll(`[name="${id}"]:checked`)].map(e=>e.value).join(', '):$(id).value.trim().replace(/·/g,'-').replace(/\s+/g,' ');return v};
 const visible=(q,v)=>!q[4].si||q[4].si(v);
 const pinta=()=>{const v=leer();P.forEach(q=>$('q-'+q[0]).hidden=!visible(q,v))};
 $('f').addEventListener('input',e=>{pinta();e.target.closest('.q')?.classList.remove('mal')});pinta();

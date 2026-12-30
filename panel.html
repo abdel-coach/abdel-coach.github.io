@@ -43,6 +43,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .acts a{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:14px;padding:12px 6px;border-radius:12px;background:var(--card2);color:var(--ink)}
 .acts a.wa{background:#25d366;color:#0b2414}
 .acts a.off{opacity:.35;pointer-events:none}
+.form{border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-bottom:10px}
+.form div{padding:10px 12px}.form div+div{border-top:1px solid var(--line)}
+.form small{display:block;color:var(--mut);font-size:14px}.form b{font-weight:700;overflow-wrap:anywhere}
 dl{margin:0 0 14px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px}
 dt{color:var(--mut)}dd{margin:0;word-break:break-word;white-space:pre-wrap}
 .lbl{color:var(--mut);font-size:13px;font-weight:700;margin:12px 0 6px}
@@ -138,6 +141,27 @@ async function copiar(txt) {
   return ok;
 }
 
+// Cuestionario (cuestionario.html): etiqueta corta que llega → pregunta completa
+const PREGUNTAS = {
+  Edad: '¿Cuántos años tienes?', Quiere: '¿Qué quieres entrenar?', Experiencia: '¿Cuánto llevas entrenando?',
+  'Días ahora': '¿Cuántos días entrenas ahora?', 'Días que puede': '¿Cuántos días puedes entrenar?', Tiempo: '¿Cuánto tiempo tienes por sesión?',
+  Lugar: '¿Dónde entrenas fuerza?', Material: '¿Qué material tienes en casa?', 'Km/semana': '¿Cuántos km corres por semana?',
+  'Trota sin parar': '¿Cuánto puedes trotar sin parar?', '5 km': '¿Tu tiempo en 5 km?', Trabajo: '¿Cómo es tu trabajo?',
+  Duerme: '¿Cuántas horas duermes?', Come: '¿Cómo comes?', 'Síntomas al ejercicio': 'Al hacer ejercicio, ¿has notado dolor en el pecho, desmayos o palpitaciones?',
+  'Lesión': '¿Tienes alguna lesión o molestia?', 'Detalle lesión': '¿Cuál, y cuánto te duele de 0 a 10?',
+  'Salud/medicación': '¿Tienes algún problema de salud o tomas medicación?', 'Detalle salud': '¿Cuál, y qué medicación tomas?',
+  Motivo: '¿Por qué quieres empezar ahora?', Extra: '¿Algo más que quieras contarme?'
+};
+// [[pregunta, respuesta], …] si la ficha viene del cuestionario; si no, null
+function formulario(c) {
+  if (!c.mensaje.startsWith('CUESTIONARIO · ')) return null;
+  const partes = (c.test + ' · ' + c.mensaje.slice(15)).split(' · ').filter(Boolean).map(p => {
+    const i = p.indexOf(': '), k = p.slice(0, i);
+    return i < 0 ? ['', p] : [PREGUNTAS[k] || k, p.slice(i + 2)];
+  });
+  return [['Nombre', c.nombre], ['Teléfono', c.telefono], ['Email', c.email || '—'], ['¿Qué buscas?', c.objetivo], ...partes];
+}
+
 function pintar() {
   const cuenta = e => clientes.filter(c => e === 'Todos' || c.estado === e).length;
   $('chips').innerHTML = ['Todos', ...ESTADOS].map(e => `<button class="chip ${e === filtro ? 'on' : ''}" data-f="${e}">${e}<b>${cuenta(e)}</b></button>`).join('');
@@ -157,9 +181,10 @@ function pintar() {
         <div class="acts"><a class="wa ${wa ? '' : 'off'}" href="https://wa.me/${wa}?text=${msg}" target="_blank" rel="noopener">WhatsApp</a>
           <a class="${wa ? '' : 'off'}" href="tel:${esc(c.telefono.replace(/[^\d+]/g, ''))}">Llamar</a>
           <a class="${c.email ? '' : 'off'}" href="mailto:${esc(c.email)}">Email</a></div>
-        <dl><dt>Teléfono</dt><dd>${esc(c.telefono)}</dd><dt>Email</dt><dd>${esc(c.email || '—')}</dd>
+        ${formulario(c) ? `<div class="lbl">Formulario rellenado</div><div class="form">${formulario(c).map(([p, r]) => `<div><small>${esc(p)}</small><b>${esc(r)}</b></div>`).join('')}</div>
+        <button class="ghostb copf">Copiar formulario</button>` : `<dl><dt>Teléfono</dt><dd>${esc(c.telefono)}</dd><dt>Email</dt><dd>${esc(c.email || '—')}</dd>
           <dt>Objetivo</dt><dd>${esc(c.objetivo || '—')}</dd><dt>Test</dt><dd>${esc(c.test || 'No lo hizo')}</dd>
-          <dt>Mensaje</dt><dd>${esc(c.mensaje || '—')}</dd><dt>Fecha</dt><dd>${esc(new Date(c.fecha).toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' }))}</dd></dl>
+          <dt>Mensaje</dt><dd>${esc(c.mensaje || '—')}</dd><dt>Fecha</dt><dd>${esc(new Date(c.fecha).toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' }))}</dd></dl>`}
         <div class="lbl">Estado</div>
         <div class="seg">${ESTADOS.map(e => `<button data-e="${e}" class="${e === c.estado ? 'on' : ''}">${e}</button>`).join('')}</div>
         <div class="lbl">Mis notas</div>
@@ -200,6 +225,10 @@ $('list').onclick = async e => {
       if (!r.ok) throw new Error(r.error);
       c.estado = estado; c.notas = notas; pintar(); toast('Guardado ✓');
     } catch (err) { sv.disabled = false; sv.textContent = 'Guardar'; toast(err.message === 'recarga' ? 'La hoja ha cambiado: pulsa ↻' : 'No se pudo guardar'); }
+    return;
+  }
+  if (e.target.closest('.copf')) {
+    toast(await copiar(formulario(c).map(([p, r]) => p + '\n' + r).join('\n\n')) ? 'Formulario copiado ✓' : 'No se pudo copiar');
     return;
   }
   if (e.target.closest('.copb')) {
